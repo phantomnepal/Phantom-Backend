@@ -105,10 +105,11 @@ DATABASES = {
         'PORT': os.getenv('DB_PORT', '5432'),
     }
 }
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "")
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
-    "https://www.phantom.com.np"
+     FRONTEND_URL,
 ]
 CORS_ALLOW_CREDENTIALS = True
 
@@ -167,6 +168,9 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+SILENCED_SYSTEM_CHECKS = [
+    "mail.E001",
+]
 
 
 CLOUDINARY_CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME")
