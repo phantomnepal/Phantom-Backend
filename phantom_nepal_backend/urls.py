@@ -31,6 +31,9 @@ urlpatterns = [
       path("api/products/",ProductAPIView.as_view(),name="all-product-data"),
       #Admin Users API
     path("api/admin/users/", AdminUsersApiView.as_view(), name="admin-users"),
+    path("api/admin/users/<int:id>",AdminUsersApiView.as_view(), name="admin-users-by-id"),
+    path("api/admin/edit/<int:id>",AdminUsersApiView.as_view(), name="admin-user-edit-by-id"),
+    path("api/admin/delete/<int:id>",AdminUsersApiView.as_view(), name="admin-user-delete-by-id")
 
 ]
 

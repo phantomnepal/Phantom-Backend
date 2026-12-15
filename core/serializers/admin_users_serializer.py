@@ -23,10 +23,10 @@ class AdminUsersSerializer(serializers.ModelSerializer):
         fields = [
             "admin_user_id",
             "email",
-            "password"
+            "password",
         ]
 
-        read_only_fields = ["admin_user_id"]
+        # read_only_fields = ["admin_user_id"]
 
     def validate_email(self, value):
         if AdminUser.objects.filter(email__iexact=value).exists():
