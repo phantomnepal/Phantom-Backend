@@ -20,7 +20,7 @@ from core.api.admin_auth_api import AdminLoginAPIView
 from core.api.product_api import ProductAPIView
 from core.api.refresh_token_check_api import AdminAuthCheckView
 from core.api.auth_refresh_access_token_api import AdminRefreshAccessTokenView
-
+from core.api.admin_users_api import AdminUsersApiView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/admin/login/', AdminLoginAPIView.as_view(), name='admin-login'),
@@ -29,5 +29,12 @@ urlpatterns = [
 
      #product api
       path("api/products/",ProductAPIView.as_view(),name="all-product-data"),
+      #Admin Users API
+    path("api/admin/users/", AdminUsersApiView.as_view(), name="admin-users"),
+    path("api/admin/users/<int:id>",AdminUsersApiView.as_view(), name="admin-users-by-id"),
+    path("api/admin/edit/<int:id>",AdminUsersApiView.as_view(), name="admin-user-edit-by-id"),
+    path("api/admin/delete/<int:id>",AdminUsersApiView.as_view(), name="admin-user-delete-by-id")
 
 ]
+
+
