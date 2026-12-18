@@ -25,13 +25,3 @@ class AdminUsersSerializer(serializers.ModelSerializer):
             "email",
             "password",
         ]
-
-        # read_only_fields = ["admin_user_id"]
-
-    def validate_email(self, value):
-        if AdminUser.objects.filter(email__iexact=value).exists():
-            raise serializers.ValidationError(
-                "Email already exists."
-            )
-
-        return value
