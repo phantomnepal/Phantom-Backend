@@ -1,12 +1,10 @@
 from django.db import models
-
-
+from django.db.models import Q
 class AdminUser(models.Model):
     admin_user_id = models.BigAutoField(primary_key=True)
 
     email = models.EmailField(
         max_length=255,
-        unique=True
     )
 
     password_hash = models.CharField(
@@ -28,6 +26,13 @@ class AdminUser(models.Model):
 
     class Meta:
         db_table = "admin_users"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["email"],
+                condition=Q(deleted_at__isnull=True),
+                name="unique_active_admin_email"
+            )
+        ]
 
     def __str__(self):
         return self.email
