@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from core.models.product import Product
+from core.models.product_model.product import Product
 
 
 class ProductSerializer(serializers.ModelSerializer):

@@ -22,20 +22,24 @@ from core.api.refresh_token_check_api import AdminAuthCheckView
 from core.api.auth_refresh_access_token_api import AdminRefreshAccessTokenView
 from core.api.admin_users_api import AdminUsersApiView
 from core.api.admin_logout_api import AdminLogoutAPIView
+from core.api.product_apis.category_api import CategoryAPIView
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # Admin Login API
     path('api/admin/login/', AdminLoginAPIView.as_view(), name='admin-login'),
+    # Refresh token check API
     path("api/admin/auth/check/",AdminAuthCheckView.as_view()),
+    #  Refresh Access Token API 
      path("api/admin/refresh/access-token/", AdminRefreshAccessTokenView.as_view(),name="refresh-access-token"),
 
-     #product api
-      path("api/products/",ProductAPIView.as_view(),name="all-product-data"),
       #Admin Users API
     path("api/admin/users/", AdminUsersApiView.as_view(), name="admin-users"),
     path("api/admin/users/<int:id>/",AdminUsersApiView.as_view(), name="admin-users-by-id"),
     path("api/admin/edit/<int:id>/",AdminUsersApiView.as_view(), name="admin-user-edit-by-id"),
     path("api/admin/delete/<int:id>/",AdminUsersApiView.as_view(), name="admin-user-delete-by-id"),
-    path("api/admin/logout/",AdminLogoutAPIView.as_view(), name="admin-user-logout")
+    # Logout API
+    path("api/admin/logout/",AdminLogoutAPIView.as_view(), name="admin-user-logout"),
+    path("api/admin/product/categories/",CategoryAPIView.as_view(),name="get-product-category"),
 
 ]
 

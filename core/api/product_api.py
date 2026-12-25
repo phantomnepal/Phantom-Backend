@@ -1,6 +1,6 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from core.models.product import Product
+from core.models.product_model.product import Product
 from core.serializers.product_serializer import ProductSerializer
 import cloudinary.uploader
 from core.mixins.admin_user_mixin import AdminUserMixin
