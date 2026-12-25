@@ -15,7 +15,9 @@ from pathlib import Path
 from corsheaders.defaults import default_headers
 
 from dotenv import load_dotenv
-import dj_database_url
+# import dj_database_url
+
+from datetime import timedelta
 load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -56,6 +58,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "corsheaders",
+     #third party
+        "rest_framework",
+         "rest_framework_simplejwt.token_blacklist",
     'core',
    
 ]
@@ -66,6 +71,7 @@ MIDDLEWARE = [
      "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
+   
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -176,3 +182,21 @@ SILENCED_SYSTEM_CHECKS = [
 CLOUDINARY_CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME")
 CLOUDINARY_API_KEY = os.getenv("CLOUDINARY_API_KEY")
 CLOUDINARY_API_SECRET = os.getenv("CLOUDINARY_API_SECRET")
+
+
+CELERY_BROKER_URL = os.getenv("REDIS_URL")
+
+CELERY_ACCEPT_CONTENT = ["json"]
+
+CELERY_TASK_SERIALIZER = "json"
+
+CELERY_TIMEZONE = "UTC"
+
+CELERY_ENABLE_UTC = True
+
+CELERY_BEAT_SCHEDULE = {
+    "cleanup-expired-refresh-tokens": {
+        "task": "core.tasks.refresh_token.cleanup_expired_refresh_tokens",
+        "schedule": timedelta(seconds=10),  # Every 10 seconds
+    },
+}
