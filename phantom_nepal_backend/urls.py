@@ -39,8 +39,9 @@ urlpatterns = [
     path("api/admin/delete/<int:id>/",AdminUsersApiView.as_view(), name="admin-user-delete-by-id"),
     # Logout API
     path("api/admin/logout/",AdminLogoutAPIView.as_view(), name="admin-user-logout"),
+    #Product related APIs
     path("api/admin/product/categories/",CategoryAPIView.as_view(),name="get-product-category"),
-
+    path("api/admin/product/update-categories/<int:id>/",CategoryAPIView.as_view(),name="update-product-category"),
 ]
 
 

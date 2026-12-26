@@ -2,13 +2,13 @@ from rest_framework import serializers
 from core.models.product_model.categories import Category
 
 
+MAX_IMAGE_SIZE = 5 * 1024 * 1024  # 5 MB
 class CategorySerializer(serializers.ModelSerializer):
 
     # Actual image uploaded by the frontend
-    # image_file = serializers.ImageField(
-    #     write_only=True,
-    #     required=False
-    # )
+    image_file = serializers.ImageField(
+        required=False
+    )
 
     class Meta:
         model = Category
@@ -25,5 +25,13 @@ class CategorySerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     "A category cannot be its own parent."
                 )
+
+        return value
+    def validate_image_file(self, value):
+
+        if value.size > MAX_IMAGE_SIZE:
+            raise serializers.ValidationError(
+                "Image size cannot exceed 5 MB."
+            )
 
         return value
