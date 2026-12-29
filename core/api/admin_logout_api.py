@@ -14,6 +14,7 @@ class AdminLogoutAPIView(APIView):
     def post(self, request):
 
         refresh_token = request.COOKIES.get("refresh_token")
+        print(refresh_token)
 
         if not refresh_token:
             return Response(
